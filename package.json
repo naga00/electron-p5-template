@@ -1,0 +1,53 @@
+{
+  "name": "electron-p5-template",
+  "version": "1.0.0",
+  "description": "Electron app template with p5.js",
+  "main": "main.js",
+  "scripts": {
+    "start": "NODE_OPTIONS= electron .",
+    "dev": "NODE_OPTIONS= electron .",
+    "build": "electron-builder",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win",
+    "build:all": "electron-builder --mac --win",
+    "dist": "npm run build"
+  },
+  "keywords": [
+    "electron",
+    "p5.js",
+    "processing"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.electron.p5template",
+    "productName": "electron-p5-template",
+    "mac": {
+      "category": "public.app-category.graphics-design",
+      "icon": "build/icon.png",
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/**/*",
+      "node_modules/electron/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    }
+  }
+}
